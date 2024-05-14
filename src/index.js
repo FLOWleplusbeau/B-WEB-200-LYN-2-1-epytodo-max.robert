@@ -6,6 +6,7 @@ const userRoutes = require('./routes/user/user');
 const todoRoutes = require('./routes/todos/todos');
 const notFoundMiddleware = require('./middleware/notFound');
 const app = express();
+const port = process.env.PORT || 3000;
 
 app.use(bodyParser.json());
 app.use('/auth', authRoutes);
@@ -13,6 +14,6 @@ app.use('/user', userRoutes);
 app.use('/todos', todoRoutes);
 app.use(notFoundMiddleware);
 
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+app.listen(port, () => {
+    console.log(`Server is running on port ${port}`);
 });
