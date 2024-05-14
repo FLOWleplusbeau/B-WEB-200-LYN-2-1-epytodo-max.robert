@@ -1,7 +1,7 @@
 const express = require('express');
 const pool = require('../../config/db');
 const authenticateToken = require('../../middleware/auth');
-const { getAllUsers, getUserById, createUser, updateUser, deleteUser } = require('./user.query');
+const { getAllUsers, getUserById, updateUser, deleteUser } = require('./user.query');
 const router = express.Router();
 
 router.get('/', authenticateToken, async (req, res) => {
