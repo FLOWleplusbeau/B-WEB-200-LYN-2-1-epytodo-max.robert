@@ -14,6 +14,7 @@ router.get('/', authenticateToken, async (req, res) => {
 
 router.post('/', authenticateToken, async (req, res) => {
     // Create todo logic goes here
+
 });
 
 router.put('/:id', authenticateToken, async (req, res) => {

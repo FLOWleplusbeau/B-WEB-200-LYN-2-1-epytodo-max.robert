@@ -17,7 +17,7 @@ CREATE TABLE todo (
     description TEXT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     due_time DATETIME NOT NULL,
-    status ENUM('not started', 'todo', 'in progress', 'done') DEFAULT 'not started',
     user_id INT,
+    status ENUM('not started', 'todo', 'in progress', 'done') DEFAULT 'not started',
     FOREIGN KEY (user_id) REFERENCES user(id)
 );

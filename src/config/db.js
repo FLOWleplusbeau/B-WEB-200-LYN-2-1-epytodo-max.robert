@@ -17,5 +17,4 @@ pool.getConnection((err) => {
         return;
     }
     console.log('Connected as id ' + connection.threadId);
-    console.log('API CONNECTE BORDEL ');
 });

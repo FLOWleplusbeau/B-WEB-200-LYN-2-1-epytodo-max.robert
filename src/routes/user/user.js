@@ -35,5 +35,4 @@ router.get('/:id', authenticateToken, async (req, res) => {
 });
 
 // Similar changes can be made to the other routes
-
 module.exports = router;
