@@ -22,7 +22,7 @@ router.post('/register', async (request, response) => {
     try {
         await pool.query(query, [email, name, firstname, hashedPassword]);
         // print token
-        const token = jwt.sign({ email: email }, process.env.JWT_SECRET, { expiresIn: '1h' });
+        const token = jwt.sign({ email: email }, process.env.SECRET_KEY, { expiresIn: '1h' });
         response.send({ token });
         response.status(201).send();
     } catch (error) {
