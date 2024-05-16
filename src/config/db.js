@@ -1,5 +1,6 @@
-const mysql = require('mysql2');
 require('dotenv').config();
+
+const mysql = require('mysql2/promise');
 
 const pool = mysql.createPool({
     host: process.env.MYSQL_HOST,
@@ -9,3 +10,12 @@ const pool = mysql.createPool({
 });
 
 module.exports = pool;
+
+pool.getConnection((err) => {
+    if (err) {
+        console.error('Error connecting: ' + err.stack);
+        return;
+    }
+    console.log('Connected as id ' + connection.threadId);
+    console.log('API CONNECTE BORDEL ');
+});
