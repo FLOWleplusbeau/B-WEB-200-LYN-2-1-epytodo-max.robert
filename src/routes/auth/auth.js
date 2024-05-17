@@ -6,12 +6,9 @@ const router = express.Router();
 
 router.post('/register', async (request, response) => {
     const { email, name, firstname, password } = request.body;
-
-    // Check if all required fields are provided
     if (!email || !name || !firstname || !password) {
-        return response.status(400).send('Please provide all required fields');
+        return response.status(400).send({msg : 'Bad parameter'});
     }
-    // Check if the account already exists
     const queryCheck = 'SELECT * FROM user WHERE email = ?';
     const [rows] = await pool.query(queryCheck, [email]);
     if (rows.length > 0) {
@@ -21,7 +18,6 @@ router.post('/register', async (request, response) => {
     const query = 'INSERT INTO user (email, name, firstname, password) VALUES (?, ?, ?, ?)';
     try {
         await pool.query(query, [email, name, firstname, hashedPassword]);
-        // print token
         const token = jwt.sign({ email: email }, process.env.SECRET_KEY, { expiresIn: '1h' });
         response.send({ token });
         response.status(201).send();
@@ -33,25 +29,20 @@ router.post('/register', async (request, response) => {
 
 router.post('/login', async (req, res) => {
     const { email, password } = req.body;
-
-    // Check if all required fields are provided
     if (!email || !password) {
-        return res.status(400).send('Please provide all required fields');
+        return res.status(400).send({msg : 'Bad parameter'});
     }
-
     const query = 'SELECT * FROM user WHERE email = ?';
     try {
         const [rows] = await pool.query(query, [email]);
         if (rows.length === 0) {
-            return res.status(400).send({msg: 'Invalid credentials'});
+            return res.status(400).send({msg: 'Invalid Credentials'});
         }
-
         const user = rows[0];
         const isPasswordValid = await bcrypt.compare(password, user.password);
         if (!isPasswordValid) {
-            return res.status(400).send({msg: 'Invalid credentials'});
+            return res.status(400).send({msg: 'Invalid Credentials'});
         }
-
         const token = jwt.sign({ id: user.id }, process.env.SECRET_KEY, { expiresIn: '1h' });
         res.send({ token });
     } catch (error) {

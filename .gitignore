@@ -6,3 +6,4 @@ package-lock.json
 *.md
 .idea
 .vscode
+test.txt

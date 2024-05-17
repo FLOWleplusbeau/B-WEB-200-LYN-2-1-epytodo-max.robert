@@ -2,37 +2,27 @@ const express = require('express');
 const pool = require('../../config/db');
 const authenticateToken = require('../../middleware/auth');
 const router = express.Router();
-
-async function getAllUsers() {
-    const query = 'SELECT * FROM user';
-    try {
-        const [rows] = await pool.query(query);
-        return rows;
-    } catch (error) {
-        console.error(error);
-        throw error;
-    }
-}
+const moment = require('moment');
 
 router.get('/', authenticateToken, async (req, res) => {
-    try {
-        const users = await getAllUsers();
-        res.send(users);
-    } catch (error) {
-        res.status(500).send({ message: 'An error occurred', error: error });
-    }
-});
-
-router.get('/:id', authenticateToken, async (req, res) => {
-    const { id } = req.params;
-    const query = 'SELECT * FROM user WHERE id = ?';
+    const { id } = req.user;
+    const query = 'SELECT id, email, password, created_at, firstname, name FROM user WHERE id = ?';
     try {
         const [rows] = await pool.query(query, [id]);
+        if (rows.length === 0) {
+            return res.status(404).send({ msg: 'Not found'});
+        }
+        rows[0].created_at = moment(rows[0].created_at).format('YYYY-MM-DD HH:mm:ss');
+        rows[0].id = rows[0].id.toString();
         res.send(rows[0]);
     } catch (error) {
-        res.status(500).send({ message: 'An error occurred', error: error });
+        console.error(error);
+        res.status(500).send({ msg: 'Internal server error'});
     }
 });
 
-// Similar changes can be made to the other routes
+router.get('/todos', authenticateToken, async (req, res) => {
+    // Get todolist of the authenticated user
+});
+
 module.exports = router;

@@ -1,5 +1,5 @@
 function notFound(req, res, next) {
-    res.status(404).send({ message: 'Not found' });
+    res.status(404).send({ msg: 'Not found' });
 }
 
 module.exports = notFound;
