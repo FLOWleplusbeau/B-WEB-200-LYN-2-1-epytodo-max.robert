@@ -22,7 +22,6 @@ router.get('/', authenticateToken, async (req, res) => {
 });
 
 router.get('/todos', authenticateToken, async (req, res) => {
-    // Get todolist of the authenticated user
     const { id } = req.user;
     const query = 'SELECT * FROM todo WHERE user_id = ?';
     try {
