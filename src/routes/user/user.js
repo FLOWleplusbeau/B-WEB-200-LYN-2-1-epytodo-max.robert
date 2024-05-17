@@ -6,7 +6,7 @@ const moment = require('moment');
 
 router.get('/', authenticateToken, async (req, res) => {
     const { id } = req.user;
-    const query = 'SELECT id, email, password, created_at, firstname, name FROM user WHERE id = ?';
+    const query = 'SELECT * FROM user WHERE id = ?';
     try {
         const [rows] = await pool.query(query, [id]);
         if (rows.length === 0) {
@@ -23,6 +23,20 @@ router.get('/', authenticateToken, async (req, res) => {
 
 router.get('/todos', authenticateToken, async (req, res) => {
     // Get todolist of the authenticated user
+    const { id } = req.user;
+    const query = 'SELECT * FROM todo WHERE user_id = ?';
+    try {
+        const [rows] = await pool.query(query, [id]);
+        rows.forEach(row => {
+            row.id = row.id.toString();
+            row.created_at = moment(row.created_at).format('YYYY-MM-DD HH:mm:ss');
+            row.due_time = moment(row.due_time).format('YYYY-MM-DD HH:mm:ss');
+        });
+        res.send(rows);
+    } catch (error) {
+        console.error(error);
+        res.status(500).send({ msg: 'Internal server error'});
+    }
 });
 
 module.exports = router;
