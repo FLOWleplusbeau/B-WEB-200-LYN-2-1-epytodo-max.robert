@@ -23,7 +23,7 @@ router.post('/register', async (request, response) => {
         response.status(201).send();
     } catch (error) {
         console.error(error);
-        response.status(500).send({ message: 'An error occurred', error: error });
+        response.status(500).send({ msg: 'An error occurred', error: error });
     }
 });
 
